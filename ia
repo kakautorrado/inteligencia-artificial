@@ -1,0 +1,45 @@
+"""
+IA-Interativa: Projeto único de exploração de Inteligência Artificial
+Este script permite ao usuário interagir com uma IA simulada, registrar perguntas e respostas,
+gerar análises e salvar tudo em um arquivo de relatório.
+"""
+
+import datetime
+
+# Banco de respostas simuladas
+respostas_IA = {
+    "o que é inteligência artificial?": "É um sistema que processa dados para realizar tarefas e resolver problemas.",
+    "qual a diferença para a inteligência humana?": "A IA não sente emoções nem cria genuinamente, apenas reproduz padrões existentes.",
+    "como posso usar IA no meu dia a dia?": "Você pode usar IA em automação, análise de dados, assistentes virtuais e aprendizado personalizado.",
+}
+
+# Função para simular interação
+def interagir(pergunta):
+    pergunta_lower = pergunta.lower()
+    resposta = respostas_IA.get(pergunta_lower, "Desculpe, não sei a resposta para isso.")
+    return resposta
+
+# Função para registrar interações
+def registrar_interacao(pergunta, resposta, arquivo="relatorio_interacoes.txt"):
+    data_hora = datetime.datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+    with open(arquivo, "a", encoding="utf-8") as f:
+        f.write(f"[{data_hora}] Pergunta: {pergunta}\n")
+        f.write(f"[{data_hora}] Resposta: {resposta}\n\n")
+
+# Função principal
+def main():
+    print("=== Bem-vindo ao projeto IA-Interativa ===\n")
+    print("Você pode fazer perguntas à IA simulada ou digitar 'sair' para encerrar.\n")
+    
+    while True:
+        pergunta = input("Digite sua pergunta: ").strip()
+        if pergunta.lower() == "sair":
+            print("\nEncerrando o projeto. Todas as interações foram salvas em 'relatorio_interacoes.txt'.")
+            break
+        
+        resposta = interagir(pergunta)
+        print(f"IA responde: {resposta}\n")
+        registrar_interacao(pergunta, resposta)
+
+if __name__ == "__main__":
+    main()
